@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto+Mono:ital,wght@0,700;1,700&family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/index.css"/>
+    <script src="script.js" defer></script>
+
+    <title>Sorteador de Números</title>
+  </head>
+
+  <body>
+    <header>
+      <img src="./assets/logo.svg" alt="Numbers" />
+    </header>
+
+    <main>
+      <section class="intro">
+        <p>Online - gratuito</p>
+        <h1>Sorteador de números</h1>
+      </section>
+
+      <section class="draw">
+        <h2>Quero sortear</h2>
+        <p>
+          defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!
+        </p>
+
+        <form id="draw-form">
+            <div class="fields">
+                <div class="form-field">
+                    <label for="quantity">Números</label>
+                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="2" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="minimum">De</label>
+                    <input type="number" id="minimum" name="minimum" step="1" value="1" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="maximum">Até</label>
+                    <input type="number" id="maximum" name="maximum" step="1" value="100" required>
+                </div>
+            </div>
+
+            <label class="repeat-option" for="no-repeat">
+                <input type="checkbox" id="no-repeat" name="no-repeat" checked>
+                
+                <span class="switch" aria-hidden="true">
+                    <span class="switch-thumb"></span>
+                </span>
+
+                <span>Não repetir número</span>
+            </label>
+
+            <button class="draw-button" type="submit">
+                Sortear
+            </button>
+
+            <p id="draw-message" class="message" aria-live="polite" aria-atomic="true"></p>
+        </form>
+
+    </section>
+
+      <section class="results" id="draw-results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title">Resultados do sorteio</h2>
+
+        <p class="result-count" id="result-count">1º resultado</p>
+
+        <ul class="drawn-numbers" id="drawn-numbers" aria-label="Números sorteados"></ul>
+
+        <button class="draw-button" id="draw-again" type="button">Sortear novamente</button>
+      </section>  
+
+      <section class="faq">
+        <div class="question">
+          <h3>Como funciona o sorteador de números?</h3>
+          <p>
+            O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.
+          </p>
+        </div>
+
+        <div class="question">
+          <h3>Posso escolher o intervalo dos números?</h3>
+          <p>
+            Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
