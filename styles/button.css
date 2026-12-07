@@ -1,0 +1,45 @@
+.draw-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    margin-top: 2.5rem;
+    padding: 0.875rem 1rem;
+    border: 0.125rem solid transparent;
+    border-radius: 0.5rem;
+
+    background: var(--background-tertiary);
+    color: var(--content-primary);
+
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.button-arrow {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.draw-button:is(:hover, :focus-visible) {
+    outline: none;
+
+    background: linear-gradient(var(--background-tertiary), var(--background-tertiary)) padding-box, linear-gradient(90deg, var(--gradient-border)) border-box;
+}
+
+.draw-button:is(:hover, :focus-visible) .button-arrow {
+    animation: arrow-move 2s ease-in-out infinite;
+}
+
+@keyframes arrow-move {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(-0.25rem);
+    }
+}
