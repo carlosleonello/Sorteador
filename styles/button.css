@@ -18,7 +18,7 @@
     cursor: pointer;
 }
 
-.button-arrow {
+.button-arrow, .button-back {
     display: block;
     width: 1.5rem;
     height: 1.5rem;
@@ -34,6 +34,10 @@
     animation: arrow-move 2s ease-in-out infinite;
 }
 
+.draw-button:is(:hover, :focus-visible) .button-back {
+    animation: back-spin 3s ease-in-out;
+}
+
 @keyframes arrow-move {
     0%, 100% {
         transform: translateX(0);
@@ -41,5 +45,15 @@
 
     50% {
         transform: translateX(-0.25rem);
+    }
+}
+
+@keyframes back-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
     }
 }

@@ -1,0 +1,98 @@
+.results:not([hidden]) {
+    display: grid;
+    text-align: center;
+}
+
+.result-count {
+    margin-top: 0.25rem;
+
+    color: var(--content-secondary);
+    font-family: "Roboto Mono", monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.drawn-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    list-style: none;
+}
+
+.drawn-numbers li {
+    --reveal-duration: 3s;
+    display: grid;
+    place-items: center;
+    min-width: 6.25rem;
+    min-height: 6.25rem;
+    padding: 0.5rem;
+    border-radius: 1.75rem;
+    color: var(--content-brand);
+    font-family: "Sora", sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    overflow-wrap: anywhere;
+    position: relative;
+    isolation: isolate;
+
+    animation: reveal-number var(--reveal-duration) ease-in-out both;
+    animation-delay: calc(var(--index, 0) * var(--reveal-duration));
+}
+
+.drawn-numbers li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    border-radius: inherit;
+    background-color: var(--content-brand);
+
+    animation: reveal-background var(--reveal-duration) ease-in-out both;
+    animation-delay: inherit;
+}
+
+@keyframes reveal-number {
+    0%, 35% {
+        color: transparent;
+    }
+
+    45%, 80% {
+        color: var(--color-inverse);        
+    }
+
+    100% {
+        color: var(--content-brand);;
+    }
+}
+
+@keyframes reveal-background {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    35%, 45% {
+        opacity: 1;
+        transform: scale(1) rotate(360deg);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1) rotate(720deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1) rotate(720deg);
+    }
+}
