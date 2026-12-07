@@ -11,5 +11,6 @@
     flex-shrink: 0;
 
     background-color: var(--content-brand);
+    -webkit-mask: url(../assets/person.svg) center / contain no-repeat;
     mask: url("../assets/person.svg") center / contain no-repeat;
 }

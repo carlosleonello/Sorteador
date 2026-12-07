@@ -1,0 +1,44 @@
+@media (max-width: 64rem) {
+    body {
+        padding-inline: 1.75rem;
+    }
+
+    header, main {
+        max-width: 32rem;
+    }
+
+    header {
+        justify-content: center;
+        padding-block: 2.75rem;
+    }
+
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 
+        "intro"
+        "draw"
+        "faq";
+        gap: 2.5rem;
+        padding-bottom: 2.75rem;
+    }
+
+    .intro h1 {
+        font-size: 2.5rem;
+        letter-spacing: -0.1rem;
+    }
+
+    .draw, .results {
+        align-self: start;
+    }
+
+    .form, .field {
+        flex: 0 1 5.375rem;
+        width: auto;
+        min-width: 0;
+    }
+
+    .form-field input {
+        width: auto;
+        min-width: 0;
+    }
+}

@@ -1,11 +1,16 @@
 .intro > p {
+    width: fit-content;
+    margin-bottom: 0.75rem;
+
     font-family: "Roboto Mono", monospace;
     font-size: 1rem;
     font-weight: 700;
     text-transform: uppercase;
-    margin-bottom: 0.75rem;
+
     background: linear-gradient(90deg, var(--gradient-content));
+    -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
 }
 
