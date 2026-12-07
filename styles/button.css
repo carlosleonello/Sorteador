@@ -38,6 +38,10 @@
     animation: back-spin 3s ease-in-out;
 }
 
+.draw-button[hidden] {
+    display: none;
+}
+
 @keyframes arrow-move {
     0%, 100% {
         transform: translateX(0);

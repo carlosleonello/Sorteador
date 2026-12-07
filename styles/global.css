@@ -44,3 +44,20 @@ input, button {
 [hidden] {
     display: none;
 }
+
+.message {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.message:not(:empty) {
+    margin-top: 1rem;
+}
+
+#draw-message {
+    color: var(--accent-red);
+}
+
+#result-message {
+    color: var(--accent-green);
+}
