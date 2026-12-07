@@ -6,7 +6,7 @@
 
 :root {
     --content-primary: #FFFFFF;
-    --contente-secondary: #C7C9CC;
+    --content-secondary: #C7C9CC;
     --content-tertiary: #D9D9D9;
     --content-brand: #C58DE7;
     --color-inverse: #030203;
@@ -24,6 +24,23 @@
     --accent-red: #E9A9B3;
 
     --gradient-border: #77C0AF 0%, #D1DC97 14.84%, #E9A9B3 32.15%, #D586E0 65.79%, #91A1FA 84.58%;
-    --grandient-background: #D586E0 0%, #91A1FA 98.93%;
+    --gradient-background: #D586E0 0%, #91A1FA 98.93%;
     --gradient-content: #C7C9CC 0%, #3D3D3D 100%;
+}
+
+body {
+    background-color: var(--background-primary);
+    background-image: url(../assets/Linha.svg);
+    color: var(--content-primary);
+    font-family: "Roboto Flex", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+input, button {
+    font: inherit;
+}
+
+[hidden] {
+    display: none;
 }

@@ -11,7 +11,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles/index.css"/>
+    <link rel="stylesheet" href="./styles/index.css" />
     <script src="script.js" defer></script>
 
     <title>Sorteador de Números</title>
@@ -29,71 +29,116 @@
       </section>
 
       <section class="draw">
-        <h2>Quero sortear</h2>
+        <h2>Quero sortear:</h2>
         <p>
-          defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!
+          defina o intervalo e a quantidade de números, clique em "Sortear" e
+          veja os resultados na tela. É rápido e fácil!
         </p>
 
         <form id="draw-form">
-            <div class="fields">
-                <div class="form-field">
-                    <label for="quantity">Números</label>
-                    <input type="number" id="quantity" name="quantity" min="1" step="1" value="2" required>
-                </div>
-
-                <div class="form-field">
-                    <label for="minimum">De</label>
-                    <input type="number" id="minimum" name="minimum" step="1" value="1" required>
-                </div>
-
-                <div class="form-field">
-                    <label for="maximum">Até</label>
-                    <input type="number" id="maximum" name="maximum" step="1" value="100" required>
-                </div>
+          <div class="fields">
+            <div class="form-field">
+              <label for="quantity">Números</label>
+              <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                min="1"
+                step="1"
+                value="2"
+                required
+              />
             </div>
 
-            <label class="repeat-option" for="no-repeat">
-                <input type="checkbox" id="no-repeat" name="no-repeat" checked>
-                
-                <span class="switch" aria-hidden="true">
-                    <span class="switch-thumb"></span>
-                </span>
+            <div class="form-field">
+              <label for="minimum">De</label>
+              <input
+                type="number"
+                id="minimum"
+                name="minimum"
+                step="1"
+                value="1"
+                required
+              />
+            </div>
 
-                <span>Não repetir número</span>
-            </label>
+            <div class="form-field">
+              <label for="maximum">Até</label>
+              <input
+                type="number"
+                id="maximum"
+                name="maximum"
+                step="1"
+                value="100"
+                required
+              />
+            </div>
+          </div>
 
-            <button class="draw-button" type="submit">
-                Sortear
-            </button>
+          <label class="repeat-option" for="no-repeat">
+            <input type="checkbox" id="no-repeat" name="no-repeat" checked />
 
-            <p id="draw-message" class="message" aria-live="polite" aria-atomic="true"></p>
+            <span class="switch" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+
+            <span>Não repetir número</span>
+          </label>
+
+          <button class="draw-button" type="submit">Sortear</button>
+
+          <p
+            id="draw-message"
+            class="message"
+            aria-live="polite"
+            aria-atomic="true"
+          ></p>
         </form>
+      </section>
 
-    </section>
-
-      <section class="results" id="draw-results" aria-labelledby="results-title" hidden>
+      <section
+        class="results"
+        id="draw-results"
+        aria-labelledby="results-title"
+        hidden
+      >
         <h2 id="results-title">Resultados do sorteio</h2>
 
         <p class="result-count" id="result-count">1º resultado</p>
 
-        <ul class="drawn-numbers" id="drawn-numbers" aria-label="Números sorteados"></ul>
+        <ul
+          class="drawn-numbers"
+          id="drawn-numbers"
+          aria-label="Números sorteados"
+        ></ul>
 
-        <button class="draw-button" id="draw-again" type="button">Sortear novamente</button>
-      </section>  
+        <button class="draw-button" id="draw-again" type="button">
+          Sortear novamente
+        </button>
+      </section>
 
       <section class="faq">
         <div class="question">
-          <h3>Como funciona o sorteador de números?</h3>
-          <p>
-            O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.
-          </p>
+          <span class="question-icon" aria-hidden="true"></span>
+
+          <div>
+            <h3>Como funciona o sorteador de números?</h3>
+            <p>
+              O sorteador utiliza um algoritmo de geração aleatória para criar
+              números dentro do intervalo especificado pelo usuário.
+            </p>
+          </div>
         </div>
 
         <div class="question">
-          <h3>Posso escolher o intervalo dos números?</h3>
-          <p>
-            Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.
-          </p>
+          <span class="question-icon" aria-hidden="true"></span>
+          <div>
+            <h3>Posso escolher o intervalo dos números?</h3>
+            <p>
+              Sim, você pode definir os valores mínimo e máximo para o intervalo
+              dos números sorteados.
+            </p>
+          </div>
         </div>
       </section>
     </main>
