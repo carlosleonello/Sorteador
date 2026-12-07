@@ -1,6 +1,8 @@
 const form = document.getElementById("draw-form")
 const message = document.getElementById("draw-message")
 
+let drawCount = 0
+
 form.noValidate = true
 
 form.addEventListener("submit", function (event) {
@@ -35,5 +37,36 @@ form.addEventListener("submit", function (event) {
         return
     }
 
-    console.log({quantity, minimum, maximum, noRepeat})
+    const drawnNumbers = []
+
+    while (drawnNumbers.length < quantity) {
+        const number = Math.floor(Math.random() * availableNumber) + minimum
+        
+        if (noRepeat && drawnNumbers.includes(number)) {
+            continue
+        }
+
+        drawnNumbers.push(number)
+    }
+
+    const resultList = document.getElementById("drawn-numbers")
+
+    resultList.replaceChildren()
+
+    drawnNumbers.forEach(function (number) {
+        const item = document.createElement("li")
+        item.textContent = number
+        resultList.append(item)
+    })
+
+    drawCount += 1
+
+    document.getElementById("result-count").textContent = `${drawCount}º resultado`
+    document.querySelector(".draw").hidden = true
+    document.getElementById("draw-results").hidden = false
+    document.getElementById("draw-again").focus()
+})
+
+document.getElementById("draw-again").addEventListener("click", function () {
+    form.requestSubmit()
 })
